@@ -13,7 +13,7 @@ export default function JdInput({ value, onChange, error, disabled }: Props) {
 
   return (
     <div>
-      <label htmlFor="jd" className="mb-1.5 block text-sm font-semibold text-slate-800">
+      <label htmlFor="jd" className="mb-1.5 block text-sm font-semibold text-stone-800">
         Job description
       </label>
       <textarea
@@ -25,15 +25,15 @@ export default function JdInput({ value, onChange, error, disabled }: Props) {
         placeholder="Paste the full job description here..."
         aria-invalid={!!error}
         aria-describedby="jd-hint"
-        className={`w-full resize-y rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 shadow-sm outline-none focus:ring-2 focus:ring-indigo-500 ${
-          error ? "border-red-400" : "border-slate-300"
+        className={`w-full resize-y rounded-lg border bg-white px-3 py-2 text-sm text-stone-900 shadow-sm outline-none focus:ring-2 focus:ring-accent-500 ${
+          error ? "border-red-400" : "border-stone-300"
         }`}
       />
       <div id="jd-hint" className="mt-1 flex justify-between text-xs">
-        <span className={error ? "text-red-600" : "text-slate-500"}>
+        <span className={error ? "text-red-600" : "text-stone-500"}>
           {error ?? `Minimum ${MIN_JD_CHARS} characters`}
         </span>
-        <span className={tooShort || length > MAX_JD_CHARS ? "text-amber-600" : "text-slate-500"}>
+        <span className={tooShort || length > MAX_JD_CHARS ? "text-amber-600" : "text-stone-500"}>
           {length.toLocaleString()} / {MAX_JD_CHARS.toLocaleString()}
         </span>
       </div>

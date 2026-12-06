@@ -38,14 +38,14 @@ export default function CoverLetterPanel({ jd, resume }: { jd: string; resume: R
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2">
-        <label htmlFor="tone" className="text-sm text-slate-600">
+        <label htmlFor="tone" className="text-sm text-stone-600">
           Tone
         </label>
         <select
           id="tone"
           value={tone}
           onChange={(e) => setTone(e.target.value as Tone)}
-          className="rounded-md border border-slate-300 bg-white px-2 py-1 text-sm"
+          className="rounded-md border border-stone-300 bg-white px-2 py-1 text-sm"
         >
           {TONES.map((t) => (
             <option key={t.value} value={t.value}>
@@ -57,7 +57,7 @@ export default function CoverLetterPanel({ jd, resume }: { jd: string; resume: R
           type="button"
           onClick={generate}
           disabled={loading}
-          className="rounded-md bg-indigo-600 px-3 py-1 text-sm font-medium text-white hover:bg-indigo-500 disabled:opacity-50"
+          className="rounded-md bg-accent-700 px-3 py-1 text-sm font-medium text-white hover:bg-accent-500 disabled:opacity-50"
         >
           {loading ? "Writing..." : letter ? "Regenerate" : "Generate cover letter"}
         </button>
@@ -72,16 +72,16 @@ export default function CoverLetterPanel({ jd, resume }: { jd: string; resume: R
             value={letter}
             onChange={(e) => setLetter(e.target.value)}
             rows={14}
-            className="w-full rounded-xl border border-slate-200 bg-white p-4 text-sm leading-relaxed text-slate-800"
+            className="w-full rounded-lg border border-stone-200 bg-white p-4 text-sm leading-relaxed text-stone-800"
           />
           <div className="flex gap-2">
-            <button type="button" onClick={copy} className="rounded-md border border-slate-300 bg-white px-3 py-1 text-sm">
+            <button type="button" onClick={copy} className="rounded-md border border-stone-300 bg-white px-3 py-1 text-sm">
               {copied ? "Copied" : "Copy"}
             </button>
             <button
               type="button"
               onClick={() => saveBlob(new Blob([letter], { type: "text/plain" }), "cover_letter.txt")}
-              className="rounded-md border border-slate-300 bg-white px-3 py-1 text-sm"
+              className="rounded-md border border-stone-300 bg-white px-3 py-1 text-sm"
             >
               Download .txt
             </button>

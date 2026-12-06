@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import EmptyState from "@/components/EmptyState";
 import ErrorBanner from "@/components/ErrorBanner";
 import JdInput from "@/components/JdInput";
 import Options from "@/components/Options";
@@ -81,16 +82,33 @@ export default function Home() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6">
-      <header className="mb-8">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Resume Tailor</h1>
-        <p className="mt-1 text-slate-600">
-          Paste a job description, upload your resume, and get a version tailored to the role.
+    <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
+      <section className="mb-10 max-w-3xl">
+        <h1 className="font-display text-4xl font-semibold leading-[1.1] tracking-tight text-stone-900 sm:text-5xl">
+          Your resume, reworded for the job you want.
+        </h1>
+        <p className="mt-4 max-w-2xl text-lg text-stone-700">
+          Paste a job description and upload your resume. You get a tailored version to download, with a match score
+          and a list of what was changed.
         </p>
-      </header>
+        <ol className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-sm text-stone-700">
+          {["Paste the job description", "Upload your resume", "Review and download"].map((step, i) => (
+            <li key={step} className="flex items-center gap-2.5">
+              <span aria-hidden className="grid h-6 w-6 place-items-center rounded-full bg-accent-100 text-xs font-semibold text-accent-800">
+                {i + 1}
+              </span>
+              {step}
+            </li>
+          ))}
+        </ol>
+      </section>
 
-      <div className="grid gap-8 lg:grid-cols-[420px_1fr]">
-        <form onSubmit={handleSubmit} noValidate className="h-fit space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="grid items-start gap-8 lg:grid-cols-[420px_1fr]">
+        <form
+          onSubmit={handleSubmit}
+          noValidate
+          className="space-y-5 rounded-lg border border-stone-300/80 bg-white p-5 lg:sticky lg:top-6"
+        >
           <JdInput value={jd} onChange={setJd} error={jdError} disabled={loading} />
           <ResumeUpload file={file} onChange={handleFile} error={fileError} disabled={loading} />
           <Options sections={sections} onSections={setSections} style={style} onStyle={setStyle} disabled={loading} />
@@ -100,12 +118,12 @@ export default function Home() {
           <button
             type="submit"
             disabled={loading || sections.length === 0}
-            className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-md bg-accent-700 px-4 py-3 text-sm font-semibold text-white hover:bg-accent-800 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? "Tailoring your resume..." : versions.length ? "Generate another version" : "Tailor my resume"}
           </button>
           {loading && (
-            <p role="status" className="text-center text-xs text-slate-500">
+            <p role="status" className="text-center text-xs text-stone-600">
               This usually takes 5-15 seconds. If the server was idle, the first request can take up to a minute.
             </p>
           )}
@@ -115,14 +133,17 @@ export default function Home() {
           {versions.length > 0 && activeId ? (
             <>
               <ResultView versions={versions} activeId={activeId} onSelect={setActiveId} />
-              <button type="button" onClick={clearHistory} disabled={loading} className="mt-6 text-xs text-slate-500 underline hover:text-slate-700 disabled:opacity-50">
+              <button
+                type="button"
+                onClick={clearHistory}
+                disabled={loading}
+                className="mt-6 text-xs text-stone-600 underline hover:text-stone-900 disabled:opacity-50"
+              >
                 Clear saved versions
               </button>
             </>
           ) : (
-            <div className="flex h-full min-h-64 items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 p-8 text-center text-slate-500">
-              {loading ? "Working on it..." : "Your tailored resume will show up here."}
-            </div>
+            <EmptyState loading={loading} />
           )}
         </div>
       </div>

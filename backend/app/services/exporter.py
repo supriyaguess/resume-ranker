@@ -74,7 +74,7 @@ def _sections(resume: Resume) -> list[tuple[str, list[tuple[str, list[str]]]]]:
 
 
 def render_text(resume: Resume) -> str:
-    lines = [resume.contact.name.upper(), _contact_line(resume), ""]
+    lines = [resume.contact.name, _contact_line(resume), ""]
     for heading, items in _sections(resume):
         lines.append(heading.upper())
         for title, bullets in items:

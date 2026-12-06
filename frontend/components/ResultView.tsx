@@ -57,8 +57,8 @@ export default function ResultView({ versions, activeId, onSelect }: Props) {
               onClick={() => onSelect(v.id)}
               className={`rounded-full border px-3 py-1 text-xs font-medium ${
                 v.id === active.id
-                  ? "border-indigo-600 bg-indigo-600 text-white"
-                  : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+                  ? "border-accent-700 bg-accent-700 text-white"
+                  : "border-stone-300 bg-white text-stone-700 hover:bg-stone-50"
               }`}
             >
               {versionLabel(v)}
@@ -67,8 +67,8 @@ export default function ResultView({ versions, activeId, onSelect }: Props) {
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div role="tablist" aria-label="Result sections" className="flex flex-wrap gap-1 rounded-lg bg-slate-100 p-1">
+      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-b border-stone-300">
+        <div role="tablist" aria-label="Result sections" className="flex flex-wrap gap-x-5">
           {TABS.map(({ id, label }) => (
             <button
               key={id}
@@ -80,15 +80,19 @@ export default function ResultView({ versions, activeId, onSelect }: Props) {
               tabIndex={tab === id ? 0 : -1}
               onClick={() => setTab(id)}
               onKeyDown={(e) => onTabKeyDown(e, id)}
-              className={`rounded-md px-3 py-1 text-sm font-medium ${
-                tab === id ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"
+              className={`-mb-px border-b-2 pb-2.5 text-sm font-medium ${
+                tab === id
+                  ? "border-accent-700 text-stone-900"
+                  : "border-transparent text-stone-500 hover:text-stone-800"
               }`}
             >
               {label}
             </button>
           ))}
         </div>
-        <DownloadMenu resume={result.resume} onError={setError} />
+        <div className="pb-2">
+          <DownloadMenu resume={result.resume} onError={setError} />
+        </div>
       </div>
 
       {error && <ErrorBanner message={error} onClose={() => setError(null)} />}

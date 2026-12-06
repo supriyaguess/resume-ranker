@@ -6,13 +6,13 @@ export default function DiffView({ original, customized }: { original: string; c
 
   return (
     <div>
-      <p className="mb-3 text-sm text-slate-600">
+      <p className="mb-3 text-sm text-stone-600">
         <span className="rounded bg-green-100 px-1.5 py-0.5 text-green-800">+{added} words added</span>{" "}
         <span className="rounded bg-red-100 px-1.5 py-0.5 text-red-800">-{removed} words removed</span>
       </p>
       <pre
         data-testid="diff"
-        className="whitespace-pre-wrap break-words rounded-xl border border-slate-200 bg-white p-4 font-sans text-sm leading-relaxed text-slate-800"
+        className="whitespace-pre-wrap break-words rounded-lg border border-stone-200 bg-white p-4 font-sans text-sm leading-relaxed text-stone-800"
       >
         {parts.map((part, i) =>
           part.added ? (

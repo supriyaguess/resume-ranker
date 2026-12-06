@@ -7,7 +7,7 @@ interface Props {
 
 function Heading({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="mt-5 border-b border-slate-300 pb-0.5 text-xs font-bold uppercase tracking-wider text-slate-700">
+    <h3 className="mt-6 border-b border-stone-300 pb-1 text-xs font-bold uppercase tracking-[0.14em] text-accent-800">
       {children}
     </h3>
   );
@@ -15,7 +15,7 @@ function Heading({ children }: { children: React.ReactNode }) {
 
 function Bullets({ items }: { items: string[] }) {
   return (
-    <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-slate-800">
+    <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-stone-800">
       {items.map((b, i) => (
         <li key={i}>{b}</li>
       ))}
@@ -29,14 +29,15 @@ export default function ResumePreview({ resume, matchedKeywords = [] }: Props) {
   const contactLine = [contact.email, contact.phone, contact.location, ...contact.links].filter(Boolean).join("  |  ");
 
   return (
-    <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-      <h2 className="text-center text-2xl font-bold text-slate-900">{contact.name}</h2>
-      <p className="mt-1 break-words text-center text-sm text-slate-600">{contactLine}</p>
+    <div className="rounded-lg bg-stone-200/70 p-3 sm:p-6">
+    <article className="mx-auto max-w-3xl rounded-sm bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.08),0_10px_30px_rgba(0,0,0,0.07)] sm:p-10">
+      <h2 className="text-center font-display text-3xl font-semibold tracking-tight text-stone-900">{contact.name}</h2>
+      <p className="mt-1 break-words text-center text-sm text-stone-600">{contactLine}</p>
 
       {resume.summary && (
         <>
           <Heading>Summary</Heading>
-          <p className="mt-1 text-sm text-slate-800">{resume.summary}</p>
+          <p className="mt-1 text-sm text-stone-800">{resume.summary}</p>
         </>
       )}
 
@@ -50,8 +51,8 @@ export default function ResumePreview({ resume, matchedKeywords = [] }: Props) {
                 title={matched.has(skill.toLowerCase()) ? "Matches the job description" : undefined}
                 className={`rounded-md px-2 py-0.5 text-xs ${
                   matched.has(skill.toLowerCase())
-                    ? "bg-indigo-100 font-semibold text-indigo-800"
-                    : "bg-slate-100 text-slate-700"
+                    ? "bg-accent-100 font-semibold text-accent-800"
+                    : "bg-stone-100 text-stone-700"
                 }`}
               >
                 {skill}
@@ -66,9 +67,9 @@ export default function ResumePreview({ resume, matchedKeywords = [] }: Props) {
           <Heading>Experience</Heading>
           {resume.experience.map((job, i) => (
             <div key={i} className="mt-3">
-              <p className="text-sm font-semibold text-slate-900">
+              <p className="text-sm font-semibold text-stone-900">
                 {job.role}, {job.company}
-                <span className="ml-2 font-normal text-slate-500">
+                <span className="ml-2 font-normal text-stone-500">
                   {[job.dates, job.location].filter(Boolean).join(" | ")}
                 </span>
               </p>
@@ -83,9 +84,9 @@ export default function ResumePreview({ resume, matchedKeywords = [] }: Props) {
           <Heading>Projects</Heading>
           {resume.projects.map((project, i) => (
             <div key={i} className="mt-3">
-              <p className="text-sm font-semibold text-slate-900">
+              <p className="text-sm font-semibold text-stone-900">
                 {project.name}
-                {project.tech && <span className="ml-2 font-normal text-slate-500">({project.tech})</span>}
+                {project.tech && <span className="ml-2 font-normal text-stone-500">({project.tech})</span>}
               </p>
               <Bullets items={project.bullets} />
             </div>
@@ -97,10 +98,10 @@ export default function ResumePreview({ resume, matchedKeywords = [] }: Props) {
         <>
           <Heading>Education</Heading>
           {resume.education.map((ed, i) => (
-            <p key={i} className="mt-2 text-sm text-slate-800">
+            <p key={i} className="mt-2 text-sm text-stone-800">
               <span className="font-semibold">{ed.degree}</span>, {ed.institution}
-              {ed.dates && <span className="ml-2 text-slate-500">{ed.dates}</span>}
-              {ed.details && <span className="block text-slate-600">{ed.details}</span>}
+              {ed.dates && <span className="ml-2 text-stone-500">{ed.dates}</span>}
+              {ed.details && <span className="block text-stone-600">{ed.details}</span>}
             </p>
           ))}
         </>
@@ -120,5 +121,6 @@ export default function ResumePreview({ resume, matchedKeywords = [] }: Props) {
         </div>
       ))}
     </article>
+    </div>
   );
 }

@@ -20,7 +20,7 @@ export default function ResumeUpload({ file, onChange, error, disabled }: Props)
 
   return (
     <div>
-      <span className="mb-1.5 block text-sm font-semibold text-slate-800">Resume</span>
+      <span className="mb-1.5 block text-sm font-semibold text-stone-800">Resume</span>
 
       <div
         onDragOver={(e) => {
@@ -34,7 +34,7 @@ export default function ResumeUpload({ file, onChange, error, disabled }: Props)
           if (!disabled) pick(e.dataTransfer.files);
         }}
         className={`rounded-lg border-2 border-dashed px-4 py-6 text-center transition-colors ${
-          dragging ? "border-indigo-500 bg-indigo-50" : error ? "border-red-400" : "border-slate-300 bg-white"
+          dragging ? "border-accent-500 bg-accent-50" : error ? "border-red-400" : "border-stone-300 bg-white"
         }`}
       >
         <input
@@ -54,30 +54,30 @@ export default function ResumeUpload({ file, onChange, error, disabled }: Props)
         {file ? (
           <div className="flex items-center justify-between gap-3 text-left">
             <div className="min-w-0">
-              <p className="truncate text-sm font-medium text-slate-900">{file.name}</p>
-              <p className="text-xs text-slate-500">{formatBytes(file.size)}</p>
+              <p className="truncate text-sm font-medium text-stone-900">{file.name}</p>
+              <p className="text-xs text-stone-500">{formatBytes(file.size)}</p>
             </div>
             <button
               type="button"
               disabled={disabled}
               onClick={() => onChange(null)}
-              className="shrink-0 rounded-md px-2 py-1 text-xs font-medium text-slate-600 hover:bg-slate-100"
+              className="shrink-0 rounded-md px-2 py-1 text-xs font-medium text-stone-600 hover:bg-stone-100"
             >
               Remove
             </button>
           </div>
         ) : (
           <>
-            <p className="text-sm text-slate-600">Drag and drop your resume here, or</p>
+            <p className="text-sm text-stone-600">Drag and drop your resume here, or</p>
             <button
               type="button"
               disabled={disabled}
               onClick={() => inputRef.current?.click()}
-              className="mt-2 rounded-md bg-slate-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-slate-700 disabled:opacity-50"
+              className="mt-2 rounded-md bg-stone-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-stone-700 disabled:opacity-50"
             >
               Choose file
             </button>
-            <p className="mt-2 text-xs text-slate-500">PDF or DOCX, up to 5 MB</p>
+            <p className="mt-2 text-xs text-stone-500">PDF or DOCX, up to 5 MB</p>
           </>
         )}
       </div>

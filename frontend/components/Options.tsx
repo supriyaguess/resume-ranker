@@ -17,15 +17,15 @@ export default function Options({ sections, onSections, style, onStyle, disabled
   return (
     <div className="space-y-4">
       <fieldset disabled={disabled}>
-        <legend className="mb-1.5 text-sm font-semibold text-slate-800">Sections to customize</legend>
+        <legend className="mb-1.5 text-sm font-semibold text-stone-800">Sections to customize</legend>
         <div className="flex flex-wrap gap-2">
           {SECTIONS.map(({ value, label }) => (
             <label
               key={value}
-              className={`cursor-pointer rounded-full border px-3 py-1 text-sm focus-within:ring-2 focus-within:ring-indigo-500 ${
+              className={`cursor-pointer rounded-full border px-3 py-1 text-sm focus-within:ring-2 focus-within:ring-accent-500 ${
                 sections.includes(value)
-                  ? "border-indigo-600 bg-indigo-50 text-indigo-700"
-                  : "border-slate-300 bg-white text-slate-600"
+                  ? "border-accent-700 bg-accent-50 text-accent-800"
+                  : "border-stone-300 bg-white text-stone-600"
               }`}
             >
               <input
@@ -42,7 +42,7 @@ export default function Options({ sections, onSections, style, onStyle, disabled
       </fieldset>
 
       <div>
-        <label htmlFor="style" className="mb-1.5 block text-sm font-semibold text-slate-800">
+        <label htmlFor="style" className="mb-1.5 block text-sm font-semibold text-stone-800">
           Style
         </label>
         <select
@@ -50,7 +50,7 @@ export default function Options({ sections, onSections, style, onStyle, disabled
           value={style}
           disabled={disabled}
           onChange={(e) => onStyle(e.target.value as Style)}
-          className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+          className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm"
         >
           {STYLES.map((s) => (
             <option key={s.value} value={s.value}>
@@ -58,7 +58,7 @@ export default function Options({ sections, onSections, style, onStyle, disabled
             </option>
           ))}
         </select>
-        <p className="mt-1 text-xs text-slate-500">{STYLES.find((s) => s.value === style)?.hint}</p>
+        <p className="mt-1 text-xs text-stone-500">{STYLES.find((s) => s.value === style)?.hint}</p>
       </div>
     </div>
   );

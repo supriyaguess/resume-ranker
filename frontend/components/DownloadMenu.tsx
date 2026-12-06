@@ -26,14 +26,14 @@ export default function DownloadMenu({ resume, onError }: { resume: Resume; onEr
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="text-sm text-slate-600">Download:</span>
+      <span className="text-sm text-stone-600">Download:</span>
       {FORMATS.map(({ value, label }) => (
         <button
           key={value}
           type="button"
           disabled={busy !== null}
           onClick={() => handle(value)}
-          className="rounded-md border border-slate-300 bg-white px-3 py-1 text-sm font-medium text-slate-800 hover:bg-slate-50 disabled:opacity-50"
+          className="rounded-md border border-stone-300 bg-white px-3 py-1 text-sm font-medium text-stone-800 hover:bg-stone-50 disabled:opacity-50"
         >
           {busy === value ? "..." : label}
         </button>
